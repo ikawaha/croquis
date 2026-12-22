@@ -1,119 +1,86 @@
-# croquis
+<p align="center">
+  <img src="assets/icon.png" width="128" height="128" alt="croquis: a detail of Thomas Jones Barker's drawing of a boy writing or sketching">
+</p>
 
-macOS 用の、画面を撮って描き込むアプリです。撮ったものに矢印・ラベル・モザイクなどを描き込み、コピーやドラッグでほかのアプリに貼ります。
+<h1 align="center">croquis</h1>
 
-- 撮ったものは、作業フォルダに描き直せる形で置きます。開き直すと、描き込みを動かしたり消したりできます
-- コピー・ドラッグ・保存で渡すのは、描き込みを焼き込んだ画像だけです。モザイクの下を取り出すことはできません
-- ピンのないものは、最後に変えてから 30 日で作業フォルダから消えます
+<p align="center">
+  <strong>Take a part of the screen, draw arrows and labels on it, and hand it on.<br>A quiet screenshot tool for macOS that keeps your marks editable.</strong>
+</p>
 
-## 動作環境
+<p align="center">
+  <img src="https://img.shields.io/badge/macOS-%E2%89%A526-000000" alt="macOS ≥ 26">
+  <img src="https://img.shields.io/badge/swift-%E2%89%A56.2-F05138" alt="Swift ≥ 6.2">
+</p>
 
-- macOS 26 以降、Apple silicon
-- ビルドには Swift 6.2 以降（Command Line Tools で足ります）
+<p align="center">
+  English | <a href="README.ja.md">日本語</a>
+</p>
 
-## ビルド
+---
 
-```sh
-./build.sh            # build/croquis.app を作る
-./build.sh install    # ~/Applications/croquis.app に置く
-./test.sh             # テスト
+croquis is a screenshot app for macOS. Take a part of the screen, a window or the whole screen with a key from any app, draw arrows, text, shapes, labels and mosaics on it, and hand it to another app by copy, drag or save. The screens are in Japanese.
+
+## Why
+
+A screenshot with a few marks is often the quickest way to say something. But the marks are usually burned in at once, and the pictures pile up in a folder.
+
+- **Marks stay editable** — a drawing keeps the picture as taken and its marks apart, so you can open it again and move, change or remove the marks, or crop it again.
+- **Only the finished image goes out** — copy, drag and save hand on the image with the marks burned in. What is under a mosaic cannot be taken out.
+- **No pile-up** — drawings without a pin are deleted from the working folder 30 days after they were last changed. Pin the ones to keep.
+- **From any app** — the keys work while you are in other apps, and a picture is named by the windows in it.
+
+```mermaid
+flowchart LR
+  K["⌨️ a key from any app"] --> T["📷 take: a part · a window · the screen · with a timer"]
+  T --> E["✏️ draw: arrows · text · shapes · labels · mosaic · crop"]
+  E <--> W[("📁 working folder<br>picture + marks, editable")]
+  E --> O["📋 copy · 🖱️ drag · 💾 save · 📤 share"]
+  W -.->|"after 30 days, unless pinned"| X["deleted"]
 ```
 
-## 使い方
+## Features
 
-### どのアプリからでも使えるキー
+- **Ways to take** — a part of the screen (␣ for a whole window), a window alone even where others cover it, the whole screen under the pointer, a part after a countdown, the image on the clipboard, or an image file.
+- **Tools** — select and move (several at once, with a box or ⇧-click), arrow, text, rectangle, rounded rectangle, ellipse, line, pen, highlighter, labels (OK, NG, ?, 注意), mosaic, and crop with resize. Three line weights and a choice of colors.
+- **Names from the windows** — a picture is named by the titles of the windows seen in it, such as 「Cursor と sudachi」.
+- **Hand it on** — copy (PNG), drag the tab at the bottom of the window, save as PNG, JPEG, HEIC or TIFF, or share with AirDrop, Mail and the rest. Resize what goes out without changing the drawing.
+- **The list** — the drawings in the working folder as thumbnails, with pins, the days left, box selection, and a trash that can be undone.
+- **Your own keys** — choose the keys in the settings; croquis can start at login and wait without a window.
 
-croquis が動いていれば、ほかのアプリを使っているときにも効きます。初めのキーは下の表のとおりで、「croquis → 設定…」（⌘,）で変えられます。
+## Installation
 
-| キー | 動作 |
+croquis is not distributed yet: build it from the source. It needs macOS 26 or later on Apple silicon, and Swift 6.2 or later; the Xcode Command Line Tools are enough.
+
+```sh
+git clone https://github.com/ikawaha/croquis.git
+cd croquis
+./build.sh install    # builds build/croquis.app and copies it to ~/Applications
+```
+
+`./build.sh` alone builds `build/croquis.app` only, and `./test.sh` runs the tests. The first time you take a picture, allow croquis in System Settings › Privacy & Security › Screen & System Audio Recording.
+
+## Quick Start
+
+Open croquis, and take a part of the screen with ⇧⌘5:
+
+| Key | Does |
 |---|---|
-| ⇧⌘5 | 範囲を撮る |
-| ⌃⇧⌘5 | タイマーで撮る |
-| ⇧⌘6 | ポインタのある画面を全体で撮る |
-| ⌥⇧⌘1 | 一覧を出す |
+| ⇧⌘5 | Take a part of the screen |
+| ⌃⇧⌘5 | Take with a timer |
+| ⇧⌘6 | Take the whole screen under the pointer |
+| ⌥⇧⌘1 | Show the list |
 
-「ウインドウを撮る」と「クリップボードの画像から」にもキーをつけられます（初めは割り当てなし）。⇧⌘5 と ⇧⌘6 は macOS のスクリーンショットのキーと同じなので、croquis で使うには「システム設定 › キーボード › キーボードショートカット › スクリーンショット」で macOS の側を切ります。設定でほかのアプリが使っているキーを選ぶと「使えません」と出ます。
+⇧⌘5 and ⇧⌘6 are also macOS's screenshot keys: turn those off in System Settings › Keyboard › Keyboard Shortcuts › Screenshots, or choose other keys in croquis → 設定… (Settings, ⌘,). Draw on the picture, then drag the tab at the bottom of the window into another app, or copy it with ⌘C.
 
-設定の「ログイン時に起動」をオンにすると、ログインしたときにウインドウを出さずに起動して、キーを待ちます。
+## Documentation
 
-### アプリのアイコン
+[Using croquis](docs/en/usage.md) tells all the keys, the tools, the list and the files of the working folder ([in Japanese](docs/ja/usage.md)).
 
-アイコンは、トマス・ジョーンズ・バーカー「書く、または描く少年」（1830 年ごろ、シカゴ美術館 1922.1078）の一部を切り出したものです。作品はパブリックドメインで、画像はシカゴ美術館が CC0 で公開しています（[作品のページ](https://www.artic.edu/artworks/95703)）。元の 1024px の画像が `AppIcon.png`、アプリに入れるのが `AppIcon.icns` です。
+## License
 
-### 道具の絵
+The pictures of the tools are [Phosphor Icons](https://phosphoricons.com) (bold) under the MIT license ([LICENSE-phosphor.txt](LICENSE-phosphor.txt), also carried in the app), and four drawn for croquis in the same weight.
 
-道具の列・撮り方のボタン・右上のボタン・一覧の絵は [Phosphor Icons](https://phosphoricons.com) の太（bold）です（MIT ライセンス、文面は `LICENSE-phosphor.txt`、アプリの中にも入れています）。角丸の四角・楕円・モザイクと、下のタブのドラッグ＆ドロップの絵は、同じ太さで croquis 用に描きました。
+---
 
-### 撮り方のボタン
-
-描き込みのウインドウの上の真ん中のボタンは、撮り方の選択と実行です。左の「範囲を撮る」を押すとすぐに範囲を選んで撮り、▾ で全画面・範囲・ウインドウ・タイマー・クリップボードの画像から・画像を開く を選べます。
-
-### 撮ったものの名前
-
-撮ったものには、撮った範囲に見えているウインドウのタイトルで名前がつきます。手前のウインドウから順に、範囲がすべて隠れるまでのタイトルを「と」でつなぎます（例: 「Cursor と sudachi」）。ウインドウを一つ撮ったとき（ウインドウを撮る、範囲の撮影で ␣）は、そのウインドウのタイトルです。ウインドウを撮るでタイトルのないウインドウを撮ったときは、アプリの名前です。タイトルのあるウインドウがないときと、クリップボードや画像のファイルから始めたときは、名前はつかず日時が出ます。名前は一覧のサムネイルの下、描き込みのウインドウのタイトルと下のバー、保存するファイルの名前に使います。
-
-### 共有とゴミ箱
-
-描き込みのウインドウの右上には、共有とゴミ箱があります。
-
-- 共有: 描き込んだ画像を、下のタブの形式のファイルにして、macOS の共有（AirDrop・メール・メモ・写真など）で渡します
-- ゴミ箱: 開いている描き込みを作業フォルダから macOS のゴミ箱に入れ、ウインドウを閉じます。ゴミ箱から戻せます。一覧の右クリックの「ゴミ箱に入れる」も同じです
-
-取り消し・コピー・保存は、その左に絵だけで並んでいます（⌘Z・⌘C・⌘S）。保存はファイルメニューの「保存…」と、共有メニューの一番上の「保存…」からもできます。共有メニューは croquis のメニューで、保存…・コピー、この Mac の共有先、機能拡張を編集… の順に並びます。
-
-### croquis の中のキー
-
-| キー | 動作 |
-|---|---|
-| ⌘N | 範囲を撮る（␣ でウインドウごと、esc でやめる） |
-| ⇧⌘N | ウインドウを撮る（画面が暗くなり、ポインタの下のウインドウが枠で示される。クリックでそのウインドウだけを、ほかのウインドウに隠れたところも影なしで撮る。esc か、ウインドウのないところのクリックでやめる） |
-| ⌥⌘N | タイマーで撮る（範囲を選択後、設定の秒数（初めは 5 秒）をカウントダウンして撮る。カウントダウンの間にメニューを開ける） |
-| ⌘⇧V | クリップボードの画像から始める |
-| ⌘O | 画像を開く |
-| ⌘L | 一覧 |
-| ⌘C | 描き込んだ画像をコピー |
-| ⌘S | 描き込んだ画像を保存する（場所と形式を選ぶ。PNG・JPEG・HEIC・TIFF。JPEG・HEIC は品質も選べ、次の保存で同じ品質から始まる。ドラッグと共有の JPEG・HEIC は品質 0.85） |
-| ⌘Z | 取り消し |
-| V・A・T | 選んで動かす・矢印・文字 |
-| R・U・O・L | 四角・角丸の四角・楕円・線（左の列では一つのボタンにまとまり、もう一度押すと選べる） |
-| P・H | ペン・蛍光ペン |
-| S・M・C | ラベル・モザイク・切り抜き |
-| 1・2・3 | 線の太さ |
-
-ウインドウの下のバーには、左から表示の倍率、名前、真ん中にドラッグのタブ、右に渡す画像の大きさがあります。
-
-- タブの絵をドラッグすると、描き込んだ画像を、タブの形式（.png など）のファイルにしてほかのアプリに渡せます
-- タブの形式をクリックすると、形式（PNG・JPEG・HEIC・TIFF）を選べます。形式は、ドラッグ・共有と保存の初めの形式に使い、次に開いたときも同じです。コピー（⌘C）はいつも PNG です
-- 倍率は「表示」メニュー（⌘+ 拡大、⌘- 縮小、⌘0 ウインドウに合わせる）か、バーの倍率で変えます。ウインドウより大きいときはスクロールします。渡す画像の大きさは変わりません
-
-選んで動かす（V）では、クリックで描き込みを一つ選び、空いているところからドラッグすると、四角に触れた描き込みをまとめて選びます。⇧ クリックで選ぶ・外すを切り替え、⇧ を押しながら囲むと足します。⌘A ですべて選びます。まとめて選んだものは一緒に動き、色・太さを変えるのも ⌫ で消すのも一緒で、⌘Z は一度で戻ります。
-
-切り抜きの道具（C）は、切り抜きとサイズ変更を一つにしたものです。選ぶと、画像の上にバーが出ます。
-
-- 左のスイッチで「切り抜き」と「サイズ変更」を切り替えます。真ん中は幅 x 高さ、右に「キャンセル」と「適用」があります
-- 切り抜き: 画像の全体（切り抜いてあれば今の範囲）が範囲になります。四隅で大きさ、辺の真ん中でその辺だけ、中で位置を直し、ドラッグで選び直します。幅・高さも入れられます。範囲を全体にすると、切り抜きをやめます
-- サイズ変更: 渡す画像の大きさを、幅・高さか、下の − ・スライダー・＋で変えます。縦横の比は変わりません。画像はその大きさで表示されます。描き込みは元の大きさのまま作業フォルダに残り、コピー・ドラッグ・保存のときだけその大きさになります
-- 「適用」（↩）で範囲と大きさを一緒に決め、「キャンセル」（esc）で元のままにします。どちらのあとも前の道具に戻ります。⌘Z で一緒に戻ります
-- ウインドウの右下の大きさ（例: 882 x 576）を押しても、サイズ変更が開きます
-
-撮るには、システム設定の「画面収録」で croquis を許可します。
-
-## 一覧
-
-一覧（⌘L）には、作業フォルダの描き込みが新しい順に並びます。
-
-- ダブルクリックで開きます
-- クリックで選び、⌘ クリックで足したり外したり、⇧ クリックでそこまでを選びます。空いているところからドラッグすると、四角で囲んだものを選びます（⌘ か ⇧ を押しながらだと足します）。四角を一覧の上端か下端の近くまで引くと、一覧がスクロールします。⌘A ですべて、esc で選ぶのをやめます
-- 選んだものは、⌫（⌘⌫ でも）か右上のゴミ箱で macOS のゴミ箱に入れます。間違えたときは、入れたあとに出る知らせの「元に戻す」か ⌘Z で作業フォルダに戻せます（描き込みのウインドウのゴミ箱で入れたものも。croquis を終了するまで）。右上のピンで、選んだものにピンをつけたり外したりできます。ゴミ箱から戻せます。開いているウインドウは閉じます
-- 「ピンで残す」を押すと、期限で消えなくなります。ピンをつけたものはオレンジの縁と印がつき、「ピン（消えません）」と出ます。ピンのないものには、消えるまでの日数が出ます
-- 右クリックのメニューは、選んだもの全部に効きます
-
-## 作業フォルダ
-
-初めは `~/Documents/croquis` です。設定で変えられます。ピンのないものを消すまでの日数（初めは 30 日）も設定で選べます。描き込み 1 つが `<日時>-<英数字>.cqi` というフォルダになり、中に次のものがあります。フォルダのほかのファイルには触れません。
-
-| ファイル | 中身 |
-|---|---|
-| `image.png` | 撮ったままの画像の全体（描き込みも切り抜きもなし） |
-| `document.json` | 描き込み、切り抜きの範囲、渡す大きさ、ピン、作った日時と変えた日時 |
-| `preview.png` | 描き込んだ画像（一覧とドラッグに使う） |
+<sub>The icon is a detail of <i>Boy Writing or Sketching</i> (c. 1830) by Thomas Jones Barker, in the public domain; the image is from the Art Institute of Chicago under CC0 (<a href="https://www.artic.edu/artworks/95703">1922.1078</a>).</sub>
