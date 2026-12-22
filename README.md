@@ -11,6 +11,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/macOS-%E2%89%A526-000000" alt="macOS ≥ 26">
   <img src="https://img.shields.io/badge/swift-%E2%89%A56.2-F05138" alt="Swift ≥ 6.2">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL--3.0-blue.svg" alt="License: AGPL-3.0"></a>
 </p>
 
 <p align="center">
@@ -78,6 +79,8 @@ Open croquis, and take a part of the screen with ⇧⌘5:
 [Using croquis](docs/en/usage.md) tells all the keys, the tools, the list and the files of the working folder ([in Japanese](docs/ja/usage.md)).
 
 ## License
+
+[AGPL-3.0-or-later](LICENSE)
 
 The pictures of the tools are [Phosphor Icons](https://phosphoricons.com) (bold) under the MIT license ([LICENSE-phosphor.txt](LICENSE-phosphor.txt), also carried in the app), and four drawn for croquis in the same weight.
 

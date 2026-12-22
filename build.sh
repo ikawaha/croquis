@@ -20,7 +20,7 @@ bin="$(swift build -c release --show-bin-path)/croquis"
 rm -rf "$app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 cp Info.plist "$app/Contents/"
-cp LICENSE-phosphor.txt AppIcon.icns "$app/Contents/Resources/"
+cp LICENSE LICENSE-phosphor.txt AppIcon.icns "$app/Contents/Resources/"
 cp "$bin" "$app/Contents/MacOS/croquis"
 plutil -replace CFBundleVersion -string "$(git rev-list --count HEAD 2>/dev/null || echo 0)" "$app/Contents/Info.plist"
 

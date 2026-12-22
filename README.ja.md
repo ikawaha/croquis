@@ -11,6 +11,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/macOS-%E2%89%A526-000000" alt="macOS ≥ 26">
   <img src="https://img.shields.io/badge/swift-%E2%89%A56.2-F05138" alt="Swift ≥ 6.2">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL--3.0-blue.svg" alt="License: AGPL-3.0"></a>
 </p>
 
 <p align="center">
@@ -78,6 +79,8 @@ croquis を開いて、⇧⌘5 で範囲を撮ります。
 [croquis の使い方](docs/ja/usage.md)に、すべてのキー、道具、一覧、作業フォルダのファイルを書いています（[英語](docs/en/usage.md)）。
 
 ## ライセンス
+
+[AGPL-3.0-or-later](LICENSE)
 
 道具の絵は [Phosphor Icons](https://phosphoricons.com) の太（bold）で、MIT ライセンスです（[LICENSE-phosphor.txt](LICENSE-phosphor.txt)、アプリの中にも入れています）。ほかに、同じ太さで croquis 用に描いた絵が 4 つあります。
 
