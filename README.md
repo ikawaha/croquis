@@ -57,6 +57,14 @@ flowchart LR
 
 croquis is not distributed yet: build it from the source. It needs macOS 26 or later on Apple silicon, and Swift 6.2 or later; the Xcode Command Line Tools are enough.
 
+The install script clones the source into a temporary folder, builds it and puts `croquis.app` in `~/Applications`:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/ikawaha/croquis/main/install.sh | sh
+```
+
+Set `CROQUIS_REF` to build a branch or a tag other than `main`. To build it yourself instead:
+
 ```sh
 git clone https://github.com/ikawaha/croquis.git
 cd croquis

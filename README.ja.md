@@ -57,6 +57,14 @@ flowchart LR
 
 まだ配布していないので、ソースからビルドします。Apple silicon の macOS 26 以降と、Swift 6.2 以降が要ります。Xcode の Command Line Tools で足ります。
 
+インストールのスクリプトは、一時フォルダにソースを取ってきてビルドし、`croquis.app` を `~/Applications` に置きます。
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/ikawaha/croquis/main/install.sh | sh
+```
+
+`main` 以外のブランチやタグをビルドするときは `CROQUIS_REF` を指定します。自分でビルドするときは次のとおりです。
+
 ```sh
 git clone https://github.com/ikawaha/croquis.git
 cd croquis
