@@ -22,6 +22,10 @@
 
 croquis is a screenshot app for macOS. Take a part of the screen, a window or the whole screen with a key from any app, draw arrows, text, shapes, labels and mosaics on it, and hand it to another app by copy, drag or save. The screens are in Japanese.
 
+<p align="center">
+  <img src="assets/screenshots/editor.png" width="800" alt="A drawing in croquis: the tools in the column on the left, a form taken from a web page with an arrow, labels, text, a rounded rectangle, a highlighter line and a mosaic over an email address, and the bar at the bottom with the zoom, the name, the tab to drag and the size">
+</p>
+
 ## Why
 
 A screenshot with a few marks is often the quickest way to say something. But the marks are usually burned in at once, and the pictures pile up in a folder.
