@@ -21,6 +21,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
             for id in ids { self?.editors[id]?.discard() }
         })
     private var sweeper: Timer?
+    private var statusItem: StatusItem?
 
     func applicationWillFinishLaunching(_ notification: Notification) {
         let event = NSAppleEventManager.shared().currentAppleEvent
@@ -32,6 +33,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     func applicationDidFinishLaunching(_ notification: Notification) {
         Settings.adoptHanpuSettings()
         NSApp.mainMenu = makeMenu()
+        statusItem = StatusItem(target: self)
         registerHotKeys()
         removeExpired()
         // Once an hour is enough for a limit counted in days.
@@ -171,6 +173,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
 
     @objc func showLibrary() {
         library.show()
+    }
+
+    /// From the menu bar, where croquis may be in the back.
+    @objc func showLibraryInFront() {
+        library.show()
+        NSApp.activate()
+    }
+
+    @objc func openSettingsInFront() {
+        settings.show()
+        NSApp.activate()
     }
 
     @objc func chooseFolder() {
