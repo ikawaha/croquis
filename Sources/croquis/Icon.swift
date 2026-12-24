@@ -3,8 +3,8 @@ import SwiftUI
 
 /// croquis's pictures, the Icons of the design system "croquis": Phosphor Icons,
 /// weight bold (MIT, @phosphor-icons/core 2.1.1, see LICENSE-phosphor.txt),
-/// and four drawn for croquis in the same weight (rounded rectangle, ellipse,
-/// mosaic, drag and drop). Drawn on a grid of 256 with lines of 24: at 24pt the line is
+/// and five drawn for croquis in the same weight (rounded rectangle, ellipse,
+/// mosaic, drag and drop, the menu bar). Drawn on a grid of 256 with lines of 24: at 24pt the line is
 /// `Theme.Stroke.icon`. They are templates: the colour comes from where they
 /// are used (`Theme.inkIcon`, or `Theme.accent` when chosen).
 enum Icon: String, CaseIterable {
@@ -42,6 +42,9 @@ enum Icon: String, CaseIterable {
     case dragHandle = "drag-handle"
     /// Drawn for croquis: a dashed square with the pointer on its corner.
     case dragDrop = "drag-drop"
+    /// Drawn for croquis: the corners of a frame with a pencil in it, to take
+    /// a picture and draw on it. croquis's icon in the menu bar.
+    case menuBar = "menu-bar"
 
     /// The picture as a template image of `size` points.
     @MainActor
@@ -72,6 +75,10 @@ enum Icon: String, CaseIterable {
             return #"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">"#
                 + #"<path d="M104 28H44a16 16 0 0 0-16 16v60M28 136v20M28 156v12a16 16 0 0 0 16 16h28M136 28h20M168 28h12a16 16 0 0 1 16 16v28" fill="none" stroke="black" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>"#
                 + #"<path transform="translate(104 104) scale(0.6)" d=""# + Icon.toolSelect.path + #""/></svg>"#
+        case .menuBar:
+            return stroked
+                + #"<path d="M28 92V60a8 8 0 0 1 8-8h32M188 52h32a8 8 0 0 1 8 8v32M228 164v32a8 8 0 0 1-8 8h-32M68 204H36a8 8 0 0 1-8-8v-32"/>"#
+                + #"<path d="M92 172l12-36 64-64 24 24-64 64z"/></svg>"#
         case .toolMosaic:
             // Light and dark squares in a frame: hidden, but not black.
             let shades: [Double] = [
@@ -151,7 +158,7 @@ enum Icon: String, CaseIterable {
             "M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z"
         case .dragHandle:  // dots-six
             "M76,92A16,16,0,1,1,60,76,16,16,0,0,1,76,92Zm52-16a16,16,0,1,0,16,16A16,16,0,0,0,128,76Zm68,32a16,16,0,1,0-16-16A16,16,0,0,0,196,108ZM60,148a16,16,0,1,0,16,16A16,16,0,0,0,60,148Zm68,0a16,16,0,1,0,16,16A16,16,0,0,0,128,148Zm68,0a16,16,0,1,0,16,16A16,16,0,0,0,196,148Z"
-        case .toolRoundedRectangle, .toolEllipse, .toolMosaic, .dragDrop: ""
+        case .toolRoundedRectangle, .toolEllipse, .toolMosaic, .dragDrop, .menuBar: ""
         }
     }
 }

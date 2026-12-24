@@ -12,7 +12,7 @@ final class StatusItem: NSObject, NSMenuDelegate {
     init(target: AppDelegate) {
         self.target = target
         super.init()
-        item.button?.image = Icon.captureArea.image(size: 18)
+        item.button?.image = Icon.menuBar.image(size: 18)
         item.button?.toolTip = "croquis"
         menu.delegate = self
         item.menu = menu

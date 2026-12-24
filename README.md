@@ -94,7 +94,7 @@ Open croquis, and take a part of the screen with ⇧⌘5:
 
 [AGPL-3.0-or-later](LICENSE)
 
-The pictures of the tools are [Phosphor Icons](https://phosphoricons.com) (bold) under the MIT license ([LICENSE-phosphor.txt](LICENSE-phosphor.txt), also carried in the app), and four drawn for croquis in the same weight.
+The pictures of the tools are [Phosphor Icons](https://phosphoricons.com) (bold) under the MIT license ([LICENSE-phosphor.txt](LICENSE-phosphor.txt), also carried in the app), and five drawn for croquis in the same weight.
 
 ---
 

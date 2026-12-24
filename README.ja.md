@@ -94,7 +94,7 @@ croquis を開いて、⇧⌘5 で範囲を撮ります。
 
 [AGPL-3.0-or-later](LICENSE)
 
-道具の絵は [Phosphor Icons](https://phosphoricons.com) の太（bold）で、MIT ライセンスです（[LICENSE-phosphor.txt](LICENSE-phosphor.txt)、アプリの中にも入れています）。ほかに、同じ太さで croquis 用に描いた絵が 4 つあります。
+道具の絵は [Phosphor Icons](https://phosphoricons.com) の太（bold）で、MIT ライセンスです（[LICENSE-phosphor.txt](LICENSE-phosphor.txt)、アプリの中にも入れています）。ほかに、同じ太さで croquis 用に描いた絵が 5 つあります。
 
 ---
 

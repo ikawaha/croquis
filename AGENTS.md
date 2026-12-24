@@ -7,7 +7,7 @@
 - テストは `swift test` ではなく `./test.sh` で流す。CLT の `swift test` は Swift Testing のマクロのプラグインを見つけられないことがあるので、`test.sh` がその場所を `-plugin-path` で渡す
 - 型の名前に `Document` を使わない。SwiftUI の `Document` とぶつかる（描き直せる形は `Drawing`）
 - 描き込みの部品（`Annotation.swift`、`Highlight.swift`、`Annotator.swift`）とキーの部品（`HotKey.swift`、`HotKeys.swift`）は、ほかのプロジェクトから写したもの。croquis で別に育てる
-- 絵は `Icon.swift` の Phosphor Icons の太（bold、MIT、`LICENSE-phosphor.txt`）と、同じ太さの自前の 4 つ（角丸の四角・楕円・モザイク・ドラッグ＆ドロップ）。デザインシステム「croquis」の Icons と同じ名前。ほかのアプリの絵は使わない
+- 絵は `Icon.swift` の Phosphor Icons の太（bold、MIT、`LICENSE-phosphor.txt`）と、同じ太さの自前の 5 つ（角丸の四角・楕円・モザイク・ドラッグ＆ドロップ・メニューバー）。デザインシステム「croquis」の Icons と同じ名前。ほかのアプリの絵は使わない
 - アプリのアイコンは `AppIcon.png`（1024px、バーカーの素描、CC0）から作った `AppIcon.icns`。作り直すときは 16〜512px とその @2x の iconset にして `iconutil -c icns` で固める
 - 色・文字・角・影・線は `Theme.swift` から使い、画面ごとに値を書かない。値と名前はデザインシステム「croquis」（トーン＆マナー案 B「静かな道具」）と同じにする
 
