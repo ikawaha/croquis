@@ -181,6 +181,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         NSApp.activate()
     }
 
+    @objc func showAboutInFront() {
+        NSApp.activate()
+        NSApp.orderFrontStandardAboutPanel(nil)
+    }
+
     @objc func openSettingsInFront() {
         settings.show()
         NSApp.activate()

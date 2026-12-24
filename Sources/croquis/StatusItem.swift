@@ -31,6 +31,8 @@ final class StatusItem: NSObject, NSMenuDelegate {
         let settings = menu.addItem(withTitle: "設定…", action: #selector(AppDelegate.openSettingsInFront), keyEquivalent: "")
         settings.target = target
         menu.addItem(.separator())
+        let about = menu.addItem(withTitle: "croquis について", action: #selector(AppDelegate.showAboutInFront), keyEquivalent: "")
+        about.target = target
         menu.addItem(withTitle: "croquis を終了", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "")
     }
 
